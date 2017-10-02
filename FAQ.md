@@ -1,0 +1,13 @@
+**How can I map the scan indices from the clustering output file back to the original spectra?**
+
+The indexing in the second column of the clustering output file (i.e. `<sample>.clusters_p<pval_threshold>.tsv`) depends on the file format of the original spectrum files:
+- ms2 input: the scan number
+- mgf input with SCANS field: the SCANS field
+- mgf input without SCANS field: a zero-based index for the spectrum in its original file.
+- mzML input: try to read the scan number from the title, if given as a formatted field like 'scan=1234', otherwise a zero-based index.
+
+**How can I map the scan indices of the consensus spectra to the clusters in the clustering output?**
+
+For the resulting consensus files, the scan number in the output spectrum file depends on the chosen output format, as well as the `-S/--splitMassChargeStates` flag:
+- if the `-S` flag is not set, and the ms2 or mzML output format is used, the output scan number is a one-based index starting from the first cluster in the clustering output file.
+- if the `-S` flag is set and/or the mgf output format is used, it is this same one-based index as above, but multiplied by 100 plus an one-based precursor identifier. E.g. SCANS=2303 means it is the 3rd precursor of the 23rd cluster.
