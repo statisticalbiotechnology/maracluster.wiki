@@ -11,3 +11,11 @@ The indexing in the second column of the clustering output file (i.e. `<sample>.
 For the resulting consensus files, the scan number in the output spectrum file depends on the chosen output format, as well as the `-S/--splitMassChargeStates` flag:
 - if the `-S` flag is not set, and the ms2 or mzML output format is used, the output scan number is a one-based index starting from the first cluster in the clustering output file.
 - if the `-S` flag is set and/or the mgf output format is used, it is this same one-based index as above, but multiplied by 100 plus an one-based precursor identifier. E.g. SCANS=2303 means it is the 3rd precursor of the 23rd cluster.
+
+**What are the columns in the output files `*.pvalue_tree.tsv`?**
+
+Each of the rows represents a link in the hierarchical clustering tree:
+```
+<file_idx_1> <scannr_1> <file_idx_2> <scannr_2> <p-value>
+```
+
