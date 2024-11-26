@@ -19,3 +19,13 @@ Each of the rows represents a link in the hierarchical clustering tree:
 <file_idx_1> <scannr_1> <file_idx_2> <scannr_2> <p-value>
 ```
 
+**How do I change the number of threads that MaRaCluster uses?**
+
+By default, MaRaCluster uses all available threads on the system. This can result in out of memory problems if your system has many threads relative to the available memory.
+
+To change this, prepend the `maracluster` command with `OMP_NUM_THREADS=<num_threads>`, e.g.:
+
+```
+OMP_NUM_THREADS=2 maracluster ...
+```
+
