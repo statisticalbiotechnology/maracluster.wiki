@@ -31,11 +31,12 @@ OMP_NUM_THREADS=2 maracluster ...
 
 ### How can I read the `.dat` files that MaRaCluster produces
 
-There is a Python script that can convert the `.dat` files into `.tsv` files that you can open with Excel (or equivalent) available here: https://github.com/statisticalbiotechnology/maracluster/blob/master/admin/dat_converters.py
+There is a Python script that can convert the `.dat` (binary format) files into `.tsv` files that you can open with Excel (or equivalent) available here: https://github.com/statisticalbiotechnology/maracluster/blob/master/admin/dat_converters.py
 
 Depending on the `.dat` file, you will have to use one of these commands:
 ```
 python dat_converters.py pvalBinToTsv <mass>.dat.pvalues.dat <mass>.pvalues.tsv
-pvecBinToTsv
-specBinToTsv
-scanBinToTsv
+python dat_converters.py pvecBinToTsv <mass>.dat.pvalue_vectors.dat <mass>.pvalue_vectors.tsv
+python dat_converters.py specBinToTsv <mass>.dat <mass>.tsv
+python dat_converters.py scanBinToTsv MaRaCluster.scan_info.dat MaRaCluster.scan_info.tsv
+```
